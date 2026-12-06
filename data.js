@@ -210,7 +210,7 @@ const CREDITS = [
   ["스마트폰", "Smartphone Use.jpg", "Océanos y dados", "CC0"],
   ["대가족", "서상륜 장로 가족.jpg", "Lillias Horton Underwood", "퍼블릭 도메인"],
   ["형제자매가 많은 가족", "Burton Holmes Lectures – Seoul, Korea p 1 pic 1.jpg", "E. Burton Holmes", "퍼블릭 도메인"],
-  ["핵가족", "배형근 목사 가족사진.jpg", "Pablo Bae", "CC BY-SA 4.0"],
+  ["핵가족", "A family in the park on the grass.jpg", "Daniel Andrew Szpunar", "CC BY-SA 4.0"],
   ["1인 가구", "Eating alone.jpg", "Guian Bolisay", "CC BY-SA 2.0"],
   ["반려동물 가족", "2015-11-13 Dog Stroller in Taipei.jpg", "Sonse", "CC BY 2.0"],
   ["딩크 가족", "Couple working at home (Unsplash).jpg", "Crew crew", "CC0"],
