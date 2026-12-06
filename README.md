@@ -2,7 +2,7 @@
 
 **바로 가기: https://jhleebre.github.io/timeline-quiz/**
 
-학습 안내·접속 QR 코드: https://jhleebre.github.io/timeline-quiz/guide/ (수업 화면에 띄우거나 A4 한 장으로 인쇄해 나눠 줄 수 있습니다.)
+처음 화면은 학습 안내 페이지입니다. 이 화면을 수업 중에 띄우면 학생들이 QR 코드로 들어오고, 주제 링크를 눌러 활동을 시작합니다. 활동 화면 왼쪽 위 **홈** 단추를 누르면 처음 화면으로 돌아옵니다. 오른쪽 위 '안내문 인쇄'를 누르면 A4 한 장짜리 안내문으로 인쇄됩니다.
 
 초등 사회 수업에서 쓰는 사진 카드 퀴즈 웹앱입니다. 두 가지 문제가 있습니다.
 
@@ -28,7 +28,7 @@
 - 화면을 돌려도 풀던 내용은 그대로 유지됩니다.
 - 브라우저 메뉴의 **홈 화면에 추가**를 하면 주소창 없이 앱처럼 열 수 있습니다.
 - 페이지를 밝은 화면 전용으로 지정해 두었습니다. 다만 삼성 인터넷에서 "웹페이지에 어두운 테마 적용"을 켜 두면 색이 바뀔 수 있으니, 이 설정은 꺼 두는 것이 좋습니다.
-- 주소 뒤에 `?topic=play&level=easy` 처럼 붙이면 해당 주제·카드 수로 바로 시작합니다. (`topic`: transport, communication, family, play / `level`: easy, normal, hard)
+- 활동 화면 주소(`/timeline-quiz/quiz/`) 뒤에 `?topic=play&level=easy` 처럼 붙이면 해당 주제·카드 수로 바로 시작합니다. (`topic`: transport, communication, family, play / `level`: easy, normal, hard)
 
 ## 순서 문제 항목
 | 교통 | 시기 | 통신 | 시기 |
@@ -65,12 +65,17 @@
 \* 이름이 같은 놀이는 **옛날 도구와 오늘날 도구 카드가 늘 함께** 나옵니다. 이름이 같으니 사진 속 도구를 보고 나누어야 합니다.
 - 한 문제에는 옛날 카드와 오늘날 카드가 적어도 한 장씩 들어갑니다.
 
-항목은 `data.js`에서 추가·수정할 수 있습니다. (`order`: 시간 순서, `conflicts`: 함께 내지 않을 항목, `era`: past·present, `pair`: 함께 내는 짝)
+항목은 `quiz/data.js`에서 추가·수정할 수 있습니다. (`order`: 시간 순서, `conflicts`: 함께 내지 않을 항목, `era`: past·present, `pair`: 함께 내는 짝)
 
 ## 사진 출처
 모든 사진은 Wikimedia Commons의 자유 이용 저작물(퍼블릭 도메인, CC0, CC BY, CC BY-SA, 공공누리 제1유형)이며, 카드에 맞게 일부를 잘라 썼습니다. 작가와 라이선스는 앱 하단 **사진 출처** 버튼에서 볼 수 있습니다.
 
 ## 실행
-`index.html`의 `style.css?v=6`, `data.js?v=6`, `app.js?v=6`의 숫자는 파일을 고칠 때마다 하나씩 올려 주세요. 태블릿 브라우저가 예전 파일을 그대로 쓰는 일을 막아 줍니다. 사진을 바꿨을 때는 `data.js`의 `PHOTO_VERSION`도 하나 올려 주세요.
+`quiz/index.html`의 `style.css?v=6`, `data.js?v=6`, `app.js?v=6`의 숫자는 파일을 고칠 때마다 하나씩 올려 주세요. 태블릿 브라우저가 예전 파일을 그대로 쓰는 일을 막아 줍니다. 사진을 바꿨을 때는 `quiz/data.js`의 `PHOTO_VERSION`도 하나 올려 주세요.
 
-정적 파일만으로 동작합니다. `index.html`을 웹 서버로 열거나 GitHub Pages로 배포합니다.
+정적 파일만으로 동작합니다. 저장소 폴더를 웹 서버로 열거나 GitHub Pages로 배포합니다.
+
+- `index.html`: 처음 화면(학습 안내, 접속 QR 코드 `qr.svg`)
+- `quiz/`: 활동 화면 (`index.html`, `app.js`, `data.js`, `style.css`)
+- `images/`: 카드 사진
+- 예전 주소 `/?topic=...`는 활동 화면으로, `/guide/`는 처음 화면으로 넘어갑니다.

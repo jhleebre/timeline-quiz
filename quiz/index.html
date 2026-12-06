@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="only light">
+  <meta name="theme-color" content="#2f5d50">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="format-detection" content="telephone=no">
+  <title>사진으로 보는 옛날과 오늘날</title>
+  <meta name="description" content="교통·통신 수단을 옛날부터 오늘날까지 순서대로 놓고, 가족의 모습과 놀이를 옛날과 오늘날로 나누어 보는 초등 사회 사진 활동">
+  <link rel="icon" href="../icon.svg" type="image/svg+xml">
+  <link rel="icon" href="../icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../icon-192.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=6">
+</head>
+<body>
+  <div class="app">
+    <header class="bar">
+      <div class="brand-row">
+      <a class="home" href="../" aria-label="처음 화면으로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h5v-6h3v6h5V9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>홈</span></a>
+      <div class="brand">
+        <span class="unit" id="unit">사회 · 교통과 통신 수단의 발달</span>
+        <h1 id="heading">순서대로 놓아 보기</h1>
+      </div>
+      </div>
+      <div class="tools">
+        <div class="seg" id="topicSeg" role="group" aria-label="주제">
+          <button type="button" data-topic="transport" class="on">교통</button>
+          <button type="button" data-topic="communication">통신</button>
+          <button type="button" data-topic="family">가족</button>
+          <button type="button" data-topic="play">놀이</button>
+        </div>
+        <div class="seg" id="levelSeg" role="group" aria-label="카드 수">
+          <button type="button" data-level="easy">4장</button>
+          <button type="button" data-level="normal" class="on">5장</button>
+          <button type="button" data-level="hard">6장</button>
+        </div>
+        <button type="button" id="soundBtn" class="sound" aria-pressed="false" aria-label="효과음">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="wave" d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="mute" d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="board" id="board">
+      <div class="board-head">
+        <p class="guide"><span id="guideText"></span><span class="guide-sub" id="guideSub"></span></p>
+        <span class="count" id="count">맞힌 문제 0</span>
+      </div>
+
+      <div class="tray" id="tray" aria-label="카드 놓는 곳"></div>
+
+      <div class="timeline-wrap">
+        <ol class="timeline" id="timeline" aria-label="시간 순서"></ol>
+        <div class="axis" aria-hidden="true"><span>옛날</span><i></i><span>오늘날</span></div>
+      </div>
+
+      <div class="sort" id="sort">
+        <section class="bin past" data-era="past"><h2 class="bin-name"></h2><div class="bin-cards"></div></section>
+        <section class="bin present" data-era="present"><h2 class="bin-name"></h2><div class="bin-cards"></div></section>
+      </div>
+
+      <div class="foot">
+        <p class="message" id="message" aria-live="polite"></p>
+        <div class="actions">
+          <button type="button" id="hintBtn" class="btn">도움말</button>
+          <button type="button" id="resetBtn" class="btn">다시 섞기</button>
+          <button type="button" id="checkBtn" class="btn primary" disabled>확인하기</button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="credit"><button type="button" class="link" id="creditBtn">사진 출처</button></footer>
+  </div>
+
+  <dialog id="resultDlg" class="result">
+    <div class="result-head">
+      <div class="stamp" aria-hidden="true"><span>참</span><span>잘했어요</span></div>
+      <div>
+        <h2>정답이에요!</h2>
+        <p id="resultSub"></p>
+      </div>
+    </div>
+    <ol class="story" id="story"></ol>
+    <div class="actions">
+      <button type="button" id="switchBtn" class="btn"></button>
+      <button type="button" id="nextBtn" class="btn primary">다음 문제</button>
+    </div>
+  </dialog>
+
+  <dialog id="creditDlg" class="credits">
+    <h3>사진 출처</h3>
+    <p>모든 사진은 Wikimedia Commons에서 자유 이용 허락된 사진을 가져왔고, 카드에 맞게 일부를 잘라 썼습니다.</p>
+    <ul id="creditList"></ul>
+    <form method="dialog"><button class="btn">닫기</button></form>
+  </dialog>
+
+  <script src="data.js?v=6"></script>
+  <script src="app.js?v=6"></script>
+</body>
+</html>

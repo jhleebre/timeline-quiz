@@ -41,7 +41,7 @@
     return a;
   };
   // 사진을 바꾸면 data.js의 PHOTO_VERSION을 올린다 (태블릿에 남은 예전 사진 대신 새 사진을 받도록)
-  const img = (id) => `images/${id}.jpg?v=${typeof PHOTO_VERSION === "undefined" ? 1 : PHOTO_VERSION}`;
+  const img = (id) => `../images/${id}.jpg?v=${typeof PHOTO_VERSION === "undefined" ? 1 : PHOTO_VERSION}`;
   const byId = (id) => state.items.find((it) => it.id === id);
   const answer = () => state.items.slice().sort((a, b) => a.order - b.order).map((it) => it.id);
   // 받침에 따라 '이/가', '을/를' 고르기

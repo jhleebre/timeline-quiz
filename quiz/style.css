@@ -38,6 +38,14 @@ button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulat
   padding: 8px max(20px, env(safe-area-inset-right)) 8px max(20px, env(safe-area-inset-left));
   background: var(--green); color: #fff;
 }
+.brand-row { display: flex; align-items: center; gap: 14px; }
+.home {
+  flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  width: 50px; height: 50px; border-radius: 10px; background: rgba(255,255,255,.14); color: #fff;
+  text-decoration: none; font-size: 12px; font-weight: 700; line-height: 1;
+}
+.home svg { width: 24px; height: 24px; }
+.home:active { background: rgba(255,255,255,.26); }
 .brand { display: flex; flex-direction: column; line-height: 1.2; }
 .unit { font-size: 14px; opacity: .8; }
 .bar h1 { margin: 0; font-family: "Jua", sans-serif; font-weight: 400; font-size: 26px; letter-spacing: .5px; }
@@ -266,6 +274,9 @@ dialog::backdrop { background: rgba(30, 28, 24, .45); }
 .phone .tools { gap: 6px; }
 .phone .seg button { padding: 0 8px; font-size: 14px; min-height: 40px; }
 .phone .sound { width: 42px; height: 42px; }
+.phone .home { width: 42px; height: 42px; }
+.phone .home span { display: none; }
+.phone .brand-row { gap: 10px; }
 .phone .guide { font-size: 16px; }
 .phone .guide-sub { font-size: 13px; }
 .phone .count { font-size: 13px; padding: 4px 10px; }

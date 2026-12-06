@@ -2,101 +2,258 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="only light">
   <meta name="theme-color" content="#2f5d50">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="format-detection" content="telephone=no">
   <title>사진으로 보는 옛날과 오늘날</title>
-  <meta name="description" content="교통·통신 수단을 옛날부터 오늘날까지 순서대로 놓고, 가족의 모습과 놀이를 옛날과 오늘날로 나누어 보는 초등 사회 사진 활동">
+  <meta name="description" content="교통·통신 수단을 옛날부터 오늘날까지 순서대로 놓고, 가족의 모습과 놀이를 옛날과 오늘날로 나누어 보는 초등 사회 사진 카드 활동">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="manifest" href="manifest.webmanifest">
+  <script>
+    // 예전 주소(?topic=...)로 들어오면 활동 화면으로 바로 보낸다.
+    if (/[?&](topic|level)=/.test(location.search)) location.replace("quiz/" + location.search);
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=6">
+  <style>
+    :root {
+      color-scheme: only light;
+      --paper: #f7f4ec; --board: #fffdf8; --ink: #2b2a27; --muted: #6f6a60; --line: #e4ddcd;
+      --green: #2f5d50; --orange: #d9822b; --past: #8a5a2b; --present: #2d6a8f;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    body {
+      margin: 0; background: var(--paper); color: var(--ink); line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere;
+      font-family: system-ui, -apple-system, "SamsungOneKorean", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    }
+    a { color: var(--green); }
+    h1, h2, h3, .jua { font-family: "Jua", sans-serif; font-weight: 400; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+    header.top { background: var(--green); color: #fff; }
+    header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 12px; padding-bottom: 12px; }
+    header.top .unit { font-size: 14px; opacity: .8; }
+    header.top .name { font-family: "Jua", sans-serif; font-size: 24px; line-height: 1.2; }
+    .print { border: 0; border-radius: 10px; background: rgba(255,255,255,.14); color: #fff; font: inherit; font-weight: 600; padding: 10px 16px; cursor: pointer; }
+
+    /* 첫 화면: 접속 QR */
+    .hero { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; padding: 40px 0 36px; }
+    .hero h1 { margin: 0 0 8px; font-size: 44px; line-height: 1.2; color: var(--green); }
+    .hero .lead { margin: 0 0 22px; font-size: 19px; color: #4a463f; }
+    .start {
+      display: inline-flex; align-items: center; min-height: 56px; padding: 0 28px; border-radius: 12px;
+      background: var(--orange); color: #fff; font-size: 20px; font-weight: 700; text-decoration: none;
+    }
+    .qr-main { margin: 0; text-align: center; }
+    .qr-main .box { width: 300px; padding: 14px; background: #fff; border-radius: 16px; border: 1px solid var(--line); }
+    .qr-main img { display: block; width: 100%; image-rendering: pixelated; }
+    .qr-main figcaption { margin-top: 10px; font-size: 16px; color: var(--muted); }
+
+    section { padding: 30px 0; border-top: 1px solid var(--line); }
+    section > h2 { margin: 0 0 6px; font-size: 28px; color: var(--green); }
+    section > .sub { margin: 0 0 20px; color: var(--muted); }
+
+    /* 주제 */
+    .topics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .topic { display: flex; flex-direction: column; background: var(--board); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+    .topic .tag { display: inline-block; font-size: 13px; font-weight: 700; padding: 2px 10px; border-radius: 999px; margin-bottom: 6px; }
+    .tag.order { background: #f4e3cf; color: #9a5a17; }
+    .tag.sort { background: #dde9f0; color: var(--present); }
+    .topic h3 { margin: 0; font-size: 24px; line-height: 1.25; }
+    .topic .unitname { margin: 0 0 8px; font-size: 14px; color: var(--muted); }
+    .topic p { margin: 0 0 6px; font-size: 16px; }
+    .topic .ask { margin-top: 10px; padding: 8px 12px; background: #f3efe5; border-radius: 8px; font-size: 15px; }
+    .topic .ask b { color: var(--green); }
+    .topic .pics { display: flex; gap: 6px; margin: 10px 0 14px; }
+    .topic h3 a { color: inherit; text-decoration: none; }
+    .topic .go {
+      align-self: flex-start; margin-top: auto; display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px;
+      border-radius: 10px; background: var(--green); color: #fff; font-size: 17px; font-weight: 700; text-decoration: none;
+    }
+    .topic .go::after { content: ""; width: 8px; height: 8px; margin-left: 10px; border: solid #fff; border-width: 2px 2px 0 0; transform: rotate(45deg); }
+    .topic .pics img { width: 76px; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; }
+
+    /* 활동 방법 */
+    .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; counter-reset: s; }
+    .steps li { background: var(--board); border: 1px solid var(--line); border-radius: 14px; padding: 16px; counter-increment: s; }
+    .steps li::before {
+      content: counter(s); display: grid; place-items: center; width: 32px; height: 32px; margin-bottom: 8px;
+      border-radius: 50%; background: var(--green); color: #fff; font-weight: 700;
+    }
+    .steps h3 { margin: 0 0 4px; font-size: 20px; }
+    .steps p { margin: 0; font-size: 15px; color: #4a463f; }
+
+    /* 선생님께 */
+    .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .panel { background: var(--board); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+    .panel h3 { margin: 0 0 8px; font-size: 21px; }
+    .panel ul, .panel ol { margin: 0; padding-left: 20px; }
+    .panel li { margin: 4px 0; font-size: 15.5px; }
+    .panel .t { font-weight: 700; color: var(--green); }
+    code { background: #efe9dc; padding: 1px 6px; border-radius: 5px; font-size: 14px; word-break: break-all; }
+
+    footer { padding: 24px 0 40px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; gap: 24px; padding-top: 28px; }
+      .hero h1 { font-size: 34px; }
+      .qr-main .box { width: 240px; margin: 0 auto; }
+      .topics, .two { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 480px) {
+      .wrap { padding: 0 16px; }
+        .steps { grid-template-columns: 1fr; }
+      .print { display: none; }
+    }
+
+    /* 인쇄: A4 한 장 안내문 */
+    @media print {
+      @page { size: A4; margin: 12mm; }
+      body { background: #fff; font-size: 12px; line-height: 1.45; }
+      .print, .start, .pics, .teacher, footer { display: none !important; }
+      header.top { background: none; color: var(--ink); border-bottom: 2px solid var(--green); }
+      header.top .wrap, .wrap { padding: 0; max-width: none; }
+      .hero { grid-template-columns: 1fr auto; gap: 20px; padding: 8px 0 10px; }
+      .hero h1 { font-size: 30px; }
+      .hero .lead { font-size: 14px; margin-bottom: 8px; }
+      .qr-main .box { width: 150px; padding: 6px; }
+      section { padding: 8px 0; break-inside: avoid; }
+      section > h2 { font-size: 20px; }
+      section > .sub { margin-bottom: 8px; }
+      .topics, .two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .qr-main .box { margin: 0; }
+      .topic { padding: 10px; break-inside: avoid; }
+      .topic .go { display: none; }
+      .topic h3 { font-size: 18px; }
+      .topic p, .topic .ask { font-size: 12px; }
+          .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+      .steps li { padding: 10px; }
+      .steps h3 { font-size: 15px; }
+      .steps p { font-size: 11.5px; }
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
 </head>
 <body>
-  <div class="app">
-    <header class="bar">
-      <div class="brand">
-        <span class="unit" id="unit">사회 · 교통과 통신 수단의 발달</span>
-        <h1 id="heading">순서대로 놓아 보기</h1>
-      </div>
-      <div class="tools">
-        <div class="seg" id="topicSeg" role="group" aria-label="주제">
-          <button type="button" data-topic="transport" class="on">교통</button>
-          <button type="button" data-topic="communication">통신</button>
-          <button type="button" data-topic="family">가족</button>
-          <button type="button" data-topic="play">놀이</button>
-        </div>
-        <div class="seg" id="levelSeg" role="group" aria-label="카드 수">
-          <button type="button" data-level="easy">4장</button>
-          <button type="button" data-level="normal" class="on">5장</button>
-          <button type="button" data-level="hard">6장</button>
-        </div>
-        <button type="button" id="soundBtn" class="sound" aria-pressed="false" aria-label="효과음">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="wave" d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="mute" d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        </button>
-      </div>
-    </header>
-
-    <main class="board" id="board">
-      <div class="board-head">
-        <p class="guide"><span id="guideText"></span><span class="guide-sub" id="guideSub"></span></p>
-        <span class="count" id="count">맞힌 문제 0</span>
-      </div>
-
-      <div class="tray" id="tray" aria-label="카드 놓는 곳"></div>
-
-      <div class="timeline-wrap">
-        <ol class="timeline" id="timeline" aria-label="시간 순서"></ol>
-        <div class="axis" aria-hidden="true"><span>옛날</span><i></i><span>오늘날</span></div>
-      </div>
-
-      <div class="sort" id="sort">
-        <section class="bin past" data-era="past"><h2 class="bin-name"></h2><div class="bin-cards"></div></section>
-        <section class="bin present" data-era="present"><h2 class="bin-name"></h2><div class="bin-cards"></div></section>
-      </div>
-
-      <div class="foot">
-        <p class="message" id="message" aria-live="polite"></p>
-        <div class="actions">
-          <button type="button" id="hintBtn" class="btn">도움말</button>
-          <button type="button" id="resetBtn" class="btn">다시 섞기</button>
-          <button type="button" id="checkBtn" class="btn primary" disabled>확인하기</button>
-        </div>
-      </div>
-    </main>
-
-    <footer class="credit"><a class="link" href="guide/">학습 안내</a><button type="button" class="link" id="creditBtn">사진 출처</button></footer>
-  </div>
-
-  <dialog id="resultDlg" class="result">
-    <div class="result-head">
-      <div class="stamp" aria-hidden="true"><span>참</span><span>잘했어요</span></div>
+  <header class="top">
+    <div class="wrap">
       <div>
-        <h2>정답이에요!</h2>
-        <p id="resultSub"></p>
+        <div class="unit">초등 사회 · 사진 카드 활동</div>
+        <div class="name">사진으로 보는 옛날과 오늘날</div>
       </div>
+      <button type="button" class="print" onclick="print()">안내문 인쇄</button>
     </div>
-    <ol class="story" id="story"></ol>
-    <div class="actions">
-      <button type="button" id="switchBtn" class="btn"></button>
-      <button type="button" id="nextBtn" class="btn primary">다음 문제</button>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <div>
+        <h1>사진을 보고<br>옛날과 오늘날을 비교해 봐요</h1>
+        <p class="lead">교통·통신 수단이 발달해 온 순서를 맞히고, 가족의 모습과 놀이를 옛날과 오늘날로 나누어 보는 활동이에요. 태블릿에서 손가락으로 사진 카드를 옮기며 풀어요.</p>
+        <a class="start" href="quiz/">활동 시작하기</a>
+      </div>
+      <figure class="qr-main">
+        <div class="box"><img src="qr.svg" alt="이 페이지로 들어오는 QR 코드"></div>
+        <figcaption>태블릿 카메라로 비추면 이 화면이 열려요</figcaption>
+      </figure>
     </div>
-  </dialog>
 
-  <dialog id="creditDlg" class="credits">
-    <h3>사진 출처</h3>
-    <p>모든 사진은 Wikimedia Commons에서 자유 이용 허락된 사진을 가져왔고, 카드에 맞게 일부를 잘라 썼습니다.</p>
-    <ul id="creditList"></ul>
-    <form method="dialog"><button class="btn">닫기</button></form>
-  </dialog>
+    <section>
+      <h2>무엇을 배우나요?</h2>
+      <p class="sub">주제는 네 가지예요. 하고 싶은 주제를 눌러 시작해요.</p>
+      <div class="topics">
+        <article class="topic">
+          <div>
+            <span class="tag order">순서대로 놓기</span>
+            <h3><a href="quiz/?topic=transport">교통 수단</a></h3>
+            <p class="unitname">교통과 통신 수단의 발달</p>
+            <p>가마, 마차, 기차, 자동차, 비행기, 로켓을 옛날부터 오늘날까지 차례로 놓아요.</p>
+            <p class="ask"><b>생각해 봐요</b> 사람의 힘에서 동물의 힘, 기계의 힘으로 어떻게 바뀌었을까요?</p>
+            <div class="pics"><img src="images/palanquin.jpg" alt=""><img src="images/train.jpg" alt=""><img src="images/airplane.jpg" alt=""></div>
+          </div>
+          <a class="go" href="quiz/?topic=transport">교통 수단 시작하기</a>
+        </article>
+        <article class="topic">
+          <div>
+            <span class="tag order">순서대로 놓기</span>
+            <h3><a href="quiz/?topic=communication">통신 수단</a></h3>
+            <p class="unitname">교통과 통신 수단의 발달</p>
+            <p>봉수, 편지, 전보, 전화, 라디오, 텔레비전, 컴퓨터, 스마트폰을 차례로 놓아요.</p>
+            <p class="ask"><b>생각해 봐요</b> 멀리 있는 사람에게 소식을 전하는 방법은 어떻게 빨라졌을까요?</p>
+            <div class="pics"><img src="images/beacon.jpg" alt=""><img src="images/telephone.jpg" alt=""><img src="images/smartphone.jpg" alt=""></div>
+          </div>
+          <a class="go" href="quiz/?topic=communication">통신 수단 시작하기</a>
+        </article>
+        <article class="topic">
+          <div>
+            <span class="tag sort">옛날과 오늘날로 나누기</span>
+            <h3><a href="quiz/?topic=family">가족의 모습</a></h3>
+            <p class="unitname">가족의 모습과 역할 변화</p>
+            <p>대가족, 핵가족, 1인 가구, 반려동물 가족 등을 옛날 가족과 오늘날 가족으로 나누어요.</p>
+            <p class="ask"><b>생각해 봐요</b> 한집에 함께 사는 사람은 옛날과 오늘날에 어떻게 다를까요?</p>
+            <div class="pics"><img src="images/fam_extended.jpg" alt=""><img src="images/fam_nuclear.jpg?v=2" alt=""><img src="images/fam_pet.jpg" alt=""></div>
+          </div>
+          <a class="go" href="quiz/?topic=family">가족의 모습 시작하기</a>
+        </article>
+        <article class="topic">
+          <div>
+            <span class="tag sort">옛날과 오늘날로 나누기</span>
+            <h3><a href="quiz/?topic=play">놀이</a></h3>
+            <p class="unitname">옛날과 오늘날의 놀이</p>
+            <p>연날리기, 윷놀이, 투호 같은 전통 놀이와 오늘날의 놀이를 나누어요. 이름이 같은 팽이치기, 썰매 타기는 도구를 보고 나눠요.</p>
+            <p class="ask"><b>생각해 봐요</b> 같은 놀이라도 옛날과 오늘날의 도구는 무엇으로 만들었을까요?</p>
+            <div class="pics"><img src="images/play_top_old.jpg" alt=""><img src="images/play_top_new.jpg" alt=""><img src="images/play_kite.jpg" alt=""></div>
+          </div>
+          <a class="go" href="quiz/?topic=play">놀이 시작하기</a>
+        </article>
+      </div>
+    </section>
 
-  <script src="data.js?v=6"></script>
-  <script src="app.js?v=6"></script>
+    <section>
+      <h2>이렇게 해요</h2>
+      <p class="sub">끌어서 옮기기 어려우면 카드를 한 번 누른 다음, 놓을 칸이나 상자를 눌러도 돼요.</p>
+      <ol class="steps">
+        <li><h3>주제 고르기</h3><p>위쪽에서 교통, 통신, 가족, 놀이 가운데 하나를 고르고 카드 수를 정해요.</p></li>
+        <li><h3>카드 옮기기</h3><p>사진을 잘 보고 카드를 시간 칸이나 옛날·오늘날 상자로 옮겨요.</p></li>
+        <li><h3>확인하기</h3><p>맞은 카드는 그 자리에 남고, 틀린 카드는 다시 돌아와요. 막히면 '도움말'을 눌러요.</p></li>
+        <li><h3>설명 읽기</h3><p>다 맞히면 카드마다 언제, 어떻게 쓰였는지 설명이 나와요. 친구와 이야기해 봐요.</p></li>
+      </ol>
+    </section>
+
+    <section class="teacher">
+      <h2>선생님께</h2>
+      <p class="sub">한 차시(40분) 안에서 이렇게 쓸 수 있어요.</p>
+      <div class="two">
+        <div class="panel">
+          <h3>수업 흐름 예시</h3>
+          <ol>
+            <li><span class="t">도입 5분</span> 이 화면을 띄우고 '생각해 봐요' 질문으로 이야기를 시작합니다.</li>
+            <li><span class="t">활동 20분</span> 학생들이 QR 코드로 접속해 4장부터 풀고, 익숙해지면 카드 수를 늘립니다.</li>
+            <li><span class="t">정리 15분</span> 결과 화면의 설명을 함께 읽고, 무엇이 바뀌었고 왜 바뀌었는지 나눕니다.</li>
+          </ol>
+        </div>
+        <div class="panel">
+          <h3>태블릿에서 쓸 때</h3>
+          <ul>
+            <li>가로·세로 어느 쪽으로 들어도 한 화면에 들어옵니다.</li>
+            <li>효과음은 꺼진 채로 시작합니다. 오른쪽 위 스피커 단추로 켤 수 있어요.</li>
+            <li>브라우저 메뉴의 <b>홈 화면에 추가</b>를 하면 앱처럼 열 수 있어요.</li>
+            <li>삼성 인터넷의 '웹페이지에 어두운 테마 적용'은 꺼 두세요.</li>
+            <li>활동 화면 주소 끝에 <code>?topic=play&amp;level=easy</code>처럼 붙이면 주제와 카드 수를 정해 시작합니다. (<code>level</code>: easy, normal, hard)</li>
+            <li>로그인이나 개인 정보 입력 없이 쓰며, 푼 기록은 저장하지 않습니다.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">사진은 Wikimedia Commons의 자유 이용 저작물을 썼습니다. 작가와 라이선스는 활동 화면 아래 '사진 출처'에서 볼 수 있어요.</div>
+  </footer>
 </body>
 </html>
