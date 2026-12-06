@@ -544,7 +544,7 @@
   $("#nextBtn").addEventListener("click", newRound);
   const nextTopic = () => TOPIC_ORDER[(TOPIC_ORDER.indexOf(state.topic) + 1) % TOPIC_ORDER.length];
   $("#switchBtn").addEventListener("click", () => setTopic(nextTopic()));
-  // 결과 창을 닫으면(뒤로 가기 등) 바로 다음 문제로
+  // 결과 창을 닫으면(뒤로 가기 등) 바로 새 문제로
   resultDlg.addEventListener("cancel", (e) => { e.preventDefault(); newRound(); });
 
   function setTopic(t) {

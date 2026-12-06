@@ -71,7 +71,7 @@
 모든 사진은 Wikimedia Commons의 자유 이용 저작물(퍼블릭 도메인, CC0, CC BY, CC BY-SA, 공공누리 제1유형)이며, 카드에 맞게 일부를 잘라 썼습니다. 작가와 라이선스는 앱 하단 **사진 출처** 버튼에서 볼 수 있습니다.
 
 ## 실행
-`quiz/index.html`의 `style.css?v=6`, `data.js?v=6`, `app.js?v=6`의 숫자는 파일을 고칠 때마다 하나씩 올려 주세요. 태블릿 브라우저가 예전 파일을 그대로 쓰는 일을 막아 줍니다. 사진을 바꿨을 때는 `quiz/data.js`의 `PHOTO_VERSION`도 하나 올려 주세요.
+`quiz/index.html`의 `style.css?v=7`, `data.js?v=7`, `app.js?v=7`의 숫자는 파일을 고칠 때마다 하나씩 올려 주세요. 태블릿 브라우저가 예전 파일을 그대로 쓰는 일을 막아 줍니다. 사진을 바꿨을 때는 `quiz/data.js`의 `PHOTO_VERSION`도 하나 올려 주세요.
 
 정적 파일만으로 동작합니다. 저장소 폴더를 웹 서버로 열거나 GitHub Pages로 배포합니다.
 
