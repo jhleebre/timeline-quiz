@@ -40,6 +40,8 @@
     }
     return a;
   };
+  // 사진을 바꾸면 data.js의 PHOTO_VERSION을 올린다 (태블릿에 남은 예전 사진 대신 새 사진을 받도록)
+  const img = (id) => `images/${id}.jpg?v=${typeof PHOTO_VERSION === "undefined" ? 1 : PHOTO_VERSION}`;
   const byId = (id) => state.items.find((it) => it.id === id);
   const answer = () => state.items.slice().sort((a, b) => a.order - b.order).map((it) => it.id);
   // 받침에 따라 '이/가', '을/를' 고르기
@@ -208,7 +210,7 @@
     el.setAttribute("role", "button");
     el.setAttribute("aria-label", it.name);
     el.tabIndex = 0;
-    el.innerHTML = `<div class="ph"><img alt="" src="images/${id}.jpg" draggable="false"></div><div class="name">${it.name}</div>`;
+    el.innerHTML = `<div class="ph"><img alt="" src="${img(id)}" draggable="false"></div><div class="name">${it.name}</div>`;
     el.querySelector("img").addEventListener("error", (e) => { e.target.parentNode.textContent = it.emoji; });
     if (state.locked.has(id)) el.classList.add("locked");
     if (state.selected === id) el.classList.add("selected");
@@ -465,7 +467,7 @@
   function storyItem(it, lead) {
     const li = document.createElement("li");
     const when = it.when ? `<span class="when">${it.when}</span>` : "";
-    li.innerHTML = `${lead}<div class="thumb"><img alt="" src="images/${it.id}.jpg"></div><div><div class="t">${it.name}${when}</div><div class="d">${it.desc}</div></div>`;
+    li.innerHTML = `${lead}<div class="thumb"><img alt="" src="${img(it.id)}"></div><div><div class="t">${it.name}${when}</div><div class="d">${it.desc}</div></div>`;
     li.querySelector("img").addEventListener("error", (e) => { e.target.parentNode.textContent = it.emoji; });
     return li;
   }

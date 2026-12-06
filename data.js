@@ -184,6 +184,9 @@ const TOPICS = {
   },
 };
 
+// 사진 파일을 바꾸거나 새로 넣을 때마다 1씩 올린다.
+const PHOTO_VERSION = 2;
+
 // 카드 수. 주제에 counts가 있으면 그 값을 쓴다.
 const LEVELS = {
   easy: { count: 4 },
