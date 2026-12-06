@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>시간 여행 퀴즈 - 교통·통신 수단의 발달</title>
+  <meta name="description" content="교통 수단과 통신 수단의 사진을 시간 순서대로 놓아 보는 초등 사회 학습 퀴즈">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕰️</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>🕰️ 시간 여행 퀴즈</h1>
+    <p class="sub">사진을 끌어다 <b>옛날</b>부터 <b>오늘날</b>까지 순서대로 놓아 보세요!</p>
+    <button id="soundBtn" class="icon-btn" aria-label="소리 켜기/끄기" title="소리">🔊</button>
+  </header>
+
+  <nav class="controls">
+    <div class="seg" id="topicSeg" role="tablist" aria-label="주제">
+      <button data-topic="transport" class="on">🚗 교통 수단</button>
+      <button data-topic="communication">📞 통신 수단</button>
+    </div>
+    <div class="seg small" id="levelSeg" aria-label="난이도">
+      <button data-level="easy">쉬움 4장</button>
+      <button data-level="normal" class="on">보통 5장</button>
+      <button data-level="hard">어려움 6장</button>
+    </div>
+  </nav>
+
+  <main>
+    <section class="panel">
+      <div class="panel-head">
+        <h2 id="qTitle">교통 수단</h2>
+        <span class="score" id="score">⭐ 0</span>
+      </div>
+      <p class="guide" id="guide">아래 카드를 시간 줄 위 칸으로 끌어다 놓으세요. (카드를 눌러 고른 다음, 칸을 눌러도 돼요)</p>
+
+      <div class="tray" id="tray" aria-label="카드 보관함"></div>
+
+      <div class="timeline-wrap">
+        <div class="arrow-label"><span>⏳ 옛날</span><span>오늘날 📅</span></div>
+        <div class="arrow"></div>
+        <ol class="timeline" id="timeline" aria-label="시간 줄"></ol>
+      </div>
+
+      <div class="actions">
+        <button id="checkBtn" class="btn primary" disabled>✅ 정답 확인</button>
+        <button id="resetBtn" class="btn">🔄 처음부터</button>
+        <button id="hintBtn" class="btn ghost">💡 힌트</button>
+      </div>
+      <p class="message" id="message" aria-live="polite"></p>
+    </section>
+
+    <section class="panel result hidden" id="result">
+      <h2>🎉 정답이에요! 이렇게 발달했어요</h2>
+      <ol class="story" id="story"></ol>
+      <div class="actions">
+        <button id="nextBtn" class="btn primary">➡️ 다음 문제</button>
+        <button id="switchBtn" class="btn">🔀 다른 주제 풀기</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <button class="link" id="creditBtn">사진 출처</button>
+    <span>· 초등 사회 「교통과 통신 수단의 발달」 학습용</span>
+  </footer>
+
+  <dialog id="creditDlg">
+    <h3>사진 출처 (Wikimedia Commons)</h3>
+    <ul id="creditList"></ul>
+    <form method="dialog"><button class="btn">닫기</button></form>
+  </dialog>
+
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
