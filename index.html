@@ -38,7 +38,6 @@
     header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 12px; padding-bottom: 12px; }
     header.top .unit { font-size: 14px; opacity: .8; }
     header.top .name { font-family: "Jua", sans-serif; font-size: 24px; line-height: 1.2; }
-    .print { border: 0; border-radius: 10px; background: rgba(255,255,255,.14); color: #fff; font: inherit; font-weight: 600; padding: 10px 16px; cursor: pointer; }
 
     /* 첫 화면: 접속 QR */
     .hero { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; padding: 40px 0 36px; }
@@ -108,14 +107,13 @@
     @media (max-width: 480px) {
       .wrap { padding: 0 16px; }
         .steps { grid-template-columns: 1fr; }
-      .print { display: none; }
     }
 
     /* 인쇄: A4 한 장 안내문 */
     @media print {
       @page { size: A4; margin: 12mm; }
       body { background: #fff; font-size: 12px; line-height: 1.45; }
-      .print, .start, .pics, .teacher, footer { display: none !important; }
+      .start, .pics, .teacher, footer { display: none !important; }
       header.top { background: none; color: var(--ink); border-bottom: 2px solid var(--green); }
       header.top .wrap, .wrap { padding: 0; max-width: none; }
       .hero { grid-template-columns: 1fr auto; gap: 20px; padding: 8px 0 10px; }
@@ -146,7 +144,6 @@
         <div class="unit">초등 사회 · 사진 카드 활동</div>
         <div class="name">사진으로 보는 옛날과 오늘날</div>
       </div>
-      <button type="button" class="print" onclick="print()">안내문 인쇄</button>
     </div>
   </header>
 
