@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#2f5d50">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="format-detection" content="telephone=no">
-  <title>교통·통신 수단의 발달 - 순서대로 놓아 보기</title>
-  <meta name="description" content="교통 수단과 통신 수단의 사진을 옛날부터 오늘날까지 순서대로 놓아 보는 초등 사회 학습 활동">
+  <title>사진으로 보는 옛날과 오늘날</title>
+  <meta name="description" content="교통·통신 수단을 옛날부터 오늘날까지 순서대로 놓고, 가족의 모습과 놀이를 옛날과 오늘날로 나누어 보는 초등 사회 사진 활동">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="icon-192.png">
@@ -16,19 +16,21 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <div class="app">
     <header class="bar">
       <div class="brand">
-        <span class="unit">사회 · 교통과 통신 수단의 발달</span>
-        <h1>순서대로 놓아 보기</h1>
+        <span class="unit" id="unit">사회 · 교통과 통신 수단의 발달</span>
+        <h1 id="heading">순서대로 놓아 보기</h1>
       </div>
       <div class="tools">
         <div class="seg" id="topicSeg" role="group" aria-label="주제">
-          <button type="button" data-topic="transport" class="on">교통 수단</button>
-          <button type="button" data-topic="communication">통신 수단</button>
+          <button type="button" data-topic="transport" class="on">교통</button>
+          <button type="button" data-topic="communication">통신</button>
+          <button type="button" data-topic="family">가족</button>
+          <button type="button" data-topic="play">놀이</button>
         </div>
         <div class="seg" id="levelSeg" role="group" aria-label="카드 수">
           <button type="button" data-level="easy">4장</button>
@@ -43,7 +45,7 @@
 
     <main class="board" id="board">
       <div class="board-head">
-        <p class="guide"><b id="qTitle">교통 수단</b>이 발달해 온 순서대로 카드를 놓아 보세요.<span class="guide-sub">카드를 끌어서 옮기거나, 카드를 누른 뒤 칸을 눌러도 돼요.</span></p>
+        <p class="guide"><span id="guideText"></span><span class="guide-sub" id="guideSub"></span></p>
         <span class="count" id="count">맞힌 문제 0</span>
       </div>
 
@@ -52,6 +54,11 @@
       <div class="timeline-wrap">
         <ol class="timeline" id="timeline" aria-label="시간 순서"></ol>
         <div class="axis" aria-hidden="true"><span>옛날</span><i></i><span>오늘날</span></div>
+      </div>
+
+      <div class="sort" id="sort">
+        <section class="bin past" data-era="past"><h2 class="bin-name"></h2><div class="bin-cards"></div></section>
+        <section class="bin present" data-era="present"><h2 class="bin-name"></h2><div class="bin-cards"></div></section>
       </div>
 
       <div class="foot">
@@ -84,12 +91,12 @@
 
   <dialog id="creditDlg" class="credits">
     <h3>사진 출처</h3>
-    <p>모든 사진은 Wikimedia Commons에서 자유 이용 허락된 사진을 가져왔습니다.</p>
+    <p>모든 사진은 Wikimedia Commons에서 자유 이용 허락된 사진을 가져왔고, 카드에 맞게 일부를 잘라 썼습니다.</p>
     <ul id="creditList"></ul>
     <form method="dialog"><button class="btn">닫기</button></form>
   </dialog>
 
-  <script src="data.js?v=2"></script>
-  <script src="app.js?v=2"></script>
+  <script src="data.js?v=3"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>
